@@ -235,6 +235,8 @@
   transition: background 0.3s ease, color 0.3s ease;
 }
 .plan-btn:hover { background: var(--sage-deep); color: #fff; }
+.plan-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 32px; }
+.plan-btns .plan-btn { margin-top: 0; }
 .plan-fine { margin: 12px 0 0; font-size: 0.78rem; text-align: center; color: var(--ink-soft); line-height: 1.5; }
 .plan.best { border: 2px solid var(--sage-deep); }
 .plan.best .plan-tag { color: var(--brass-text); }
