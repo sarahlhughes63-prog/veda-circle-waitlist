@@ -167,9 +167,28 @@
     // Only voices that run on the device itself, so the words never leave it
     var local = vs.filter(function (v) { return v.localService && v.lang && v.lang.toLowerCase().indexOf(base) === 0; });
     if (!local.length) return null;
-    var gb = local.filter(function (v) { return /en[-_]gb/i.test(v.lang); });
-    return gb[0] || local[0];
+    // A woman's voice first, to match the voice in the app's how-to videos
+    var MALE = /\b(daniel|arthur|oliver|fred|alex|tom|aaron|rishi|reed|rocko|eddy|grandpa|ralph|albert|thomas|jacques|markus|yannick|jorge|diego|juan|luca|yuri|maged|xander|lee|nathan|george|david|mark|ryan|guy|bruce|james|gordon|evan|junior|grandma|flo|male|man)\b/i;
+    var FEMALE = /\b(kate|serena|stephanie|shelley|sandy|fiona|moira|karen|tessa|samantha|victoria|allison|ava|susan|zira|hazel|libby|sonia|martha|female|woman)\b/i;
+    var women = local.filter(function (v) { return FEMALE.test(v.name); });
+    var notMen = local.filter(function (v) { return !MALE.test(v.name); });
+    var gb = function (list) { return list.filter(function (v) { return /en[-_]gb/i.test(v.lang); })[0]; };
+    return gb(women) || women[0] || gb(notMen) || notMen[0] || gb(local) || local[0];
   }
+  /* Recorded voice: pages recorded in the same voice as the how-to videos play those recordings
+     (plain sound files from this website, nothing is sent anywhere). Anything not recorded uses the device's voice. */
+  function h32(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+  var recorded = null;
+  function loadRecorded(done) {
+    if (recorded) return done();
+    if (((document.documentElement.lang || 'en').toLowerCase()).slice(0, 2) !== 'en') { recorded = {}; return done(); }
+    var x = new XMLHttpRequest();
+    x.open('GET', 'listen/en.json');
+    x.onload = function () { try { var set = {}; JSON.parse(x.responseText).forEach(function (k) { set[k] = 1; }); recorded = set; } catch (e) { recorded = {}; } done(); };
+    x.onerror = function () { recorded = {}; done(); };
+    x.send();
+  }
+  function isRecorded(text) { return recorded && recorded[h32(text.trim())] === 1; }
   function pageBlocks() {
     var roots = [document.querySelector('header.film'), document.querySelector('main')].filter(Boolean);
     var skip = '[hidden],[aria-hidden="true"],.prefs,.font-panel,.mine-stage,.try-panel,nav,footer,form,script,style,.video-toggle';
@@ -200,36 +219,53 @@
   }
   function listenUI() { listenUIs.forEach(function (fn) { fn(); }); }
   function stopListening() {
-    if (listening) listening.cancelled = true;
+    if (listening) { listening.cancelled = true; if (listening.audio) listening.audio.pause(); }
     if (speech) speech.cancel();
     if (marked) { marked.classList.remove('veda-listening'); marked = null; }
     listening = null; listenUI();
   }
   function startListening() {
     stopListening();
-    var v = pickVoice(); if (!v) return;
+    if (!recorded) { loadRecorded(startListening); return; }
+    var v = pickVoice();
     var pieces = [];
     pageBlocks().forEach(function (b) { chunk(b.text).forEach(function (c) { pieces.push({ node: b.node, text: c }); }); });
     if (!pieces.length) return;
-    var token = { cancelled: false, paused: false }; listening = token;
+    if (!v && !pieces.every(function (p) { return isRecorded(p.text); })) return;
+    var token = { cancelled: false, paused: false, audio: null }; listening = token;
     var i = 0;
     (function next() {
       if (token.cancelled) return;
       if (i >= pieces.length) { stopListening(); return; }
       var p = pieces[i++];
       mark(p.node);
+      var rate = (RATES.filter(function (r) { return r.id === String(state.rate); })[0] || RATES[1]).rate;
+      if (isRecorded(p.text)) {
+        var a = new Audio('listen/' + h32(p.text.trim()) + '.mp3');
+        token.audio = a; a.playbackRate = rate;
+        a.onended = function () { token.audio = null; next(); };
+        a.onerror = function () { token.audio = null; if (v) { speakIt(); } else { next(); } };
+        a.play().catch(function () { a.onerror(); });
+        return;
+      }
+      speakIt();
+      function speakIt() {
+      if (!v) { next(); return; }
       var u = new SpeechSynthesisUtterance(p.text);
       u.voice = v; u.lang = v.lang;
       u.rate = (RATES.filter(function (r) { return r.id === String(state.rate); })[0] || RATES[1]).rate;
       u.onend = next;
       u.onerror = function (e) { if (e.error === 'interrupted' || e.error === 'canceled') return; stopListening(); };
       speech.speak(u);
+      }
     })();
     listenUI();
   }
   function togglePause() {
-    if (!listening || !speech) return;
-    if (listening.paused) { speech.resume(); listening.paused = false; } else { speech.pause(); listening.paused = true; }
+    if (!listening) return;
+    var a = listening.audio;
+    if (listening.paused) { if (a) a.play(); else if (speech) speech.resume(); listening.paused = false; }
+    else { if (a) a.pause(); else if (speech) speech.pause(); listening.paused = true; }
     listenUI();
   }
   window.addEventListener('pagehide', function () { if (speech) speech.cancel(); });
@@ -337,7 +373,7 @@ apply(); // before the page paints, so there is no flash of the standard look
 
     var listenBox = el('div', 'prefs-listen'); listenBox.hidden = true;
     listenBox.appendChild(el('p', 'label-caps', 'Listen'));
-    listenBox.appendChild(el('p', 'prefs-switch-sub', 'Reads this page out loud in your device’s own voice. Nothing is sent anywhere.'));
+    listenBox.appendChild(el('p', 'prefs-switch-sub', 'Reads this page out loud. Nothing you do here is sent anywhere.'));
     var lrow = el('div', 'prefs-row prefs-listen-row');
     var lbtn = el('button', 'btn-pill solid prefs-listen-btn', 'Listen to this page'); lbtn.type = 'button';
     var pbtn = el('button', 'btn-pill prefs-listen-pause', 'Pause'); pbtn.type = 'button';
