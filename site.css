@@ -1,0 +1,81 @@
+/* The home page's header, menu, buttons and footer, shared by every other page so the whole site feels like one place.
+   Colours are set on the header and footer themselves so the rest of each page keeps its own palette. */
+@font-face{font-family:"Cormorant Read";src:url(cormorant-garamond-latin-var.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Cormorant Read";src:url(cormorant-garamond-latin-var-italic.woff2) format("woff2");font-style:italic;font-weight:300 700;font-display:swap}
+nav.hn,footer.hf{color-scheme:light;
+ --bg:#F9F7F2;--bg2:#EFE9DE;--card:#FFFFFF;--ink:#2B2B2B;--soft:#5A5A5A;--sage:#566358;--deep:#2F3D33;--onDeep:#F4F1EA;--terra:#9E4D4D;
+ --line:rgba(43,43,43,.12);--acc:#2F3D33;--card-p:#fff;--serif:"Cormorant Read","Cormorant Garamond",Georgia,serif;--sans:Inter,-apple-system,"Segoe UI",sans-serif;
+ font-family:var(--sans)}
+:root[data-theme=dark] nav.hn,:root[data-theme=dark] footer.hf{color-scheme:dark;--bg:#1C211E;--bg2:#242B26;--card:#2A322C;--ink:#F1EDE6;--soft:#C9C3B8;--sage:#A9BAAB;--deep:#121714;--terra:#D9908A;--line:rgba(241,237,230,.14);--acc:#A9BAAB;--card-p:#2A322C}
+:root[data-contrast="high"] nav.hn,:root[data-contrast="high"] footer.hf{--ink:#000;--soft:#1A1A1A;--line:rgba(0,0,0,.55)}
+
+/* shared button, as on the home page */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:#2F3D33;color:#F4F1EA;text-decoration:none;font:500 15px/1.2 Inter,-apple-system,"Segoe UI",sans-serif;letter-spacing:.2px;border:1px solid #2F3D33;transition:transform .2s ease;text-align:center}
+.btn:hover{transform:translateY(-1px)}
+:root[data-targets="large"] .btn{min-height:58px}
+
+/* header */
+nav.hn{position:sticky!important;top:0;z-index:40;padding:0!important;background:color-mix(in srgb,var(--bg) 88%,transparent)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;border-bottom:1px solid var(--line);color:var(--ink)}
+nav.hn .wrap{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:28px!important;min-height:72px;max-width:1180px!important;margin:0 auto;padding:0 max(5vw,20px)!important}
+nav.hn .wrap::after{content:none!important}
+nav.hn .logo{font-family:var(--serif);font-weight:500;font-size:26px;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto;flex-shrink:0}
+nav.hn .tm,footer.hf .tm{font-family:var(--sans);font-size:.36em;vertical-align:super;line-height:0;margin-left:2px;letter-spacing:0;font-style:normal;font-weight:400;opacity:.75}
+nav.hn .links{display:flex;gap:26px;font-size:15px;flex-shrink:0}
+nav.hn .links a{text-decoration:none;color:var(--soft);white-space:nowrap}
+nav.hn .links a:hover,nav.hn .links a[aria-current]{color:var(--ink)}
+nav.hn .nav-links{display:flex!important;align-items:center;gap:8px;list-style:none;margin:0!important;padding:0!important;flex:0 0 auto!important}
+nav.hn .nav-links>li{margin:0!important;padding:0!important;order:0!important;display:flex;align-items:center}
+nav.hn .lang-btn{display:inline-flex;align-items:center;gap:6px;height:42px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card-p);color:var(--ink);font:500 13px/1 var(--sans);letter-spacing:.08em;cursor:pointer}
+nav.hn .font-btn{height:42px;min-width:42px;border-radius:999px;border:1px solid var(--line);background:var(--card-p);color:var(--ink)}
+nav.hn .btn{min-height:42px;padding:0 20px;flex-shrink:0;white-space:nowrap;background:var(--deep);border-color:var(--deep);color:var(--onDeep)}
+:root[data-theme=dark] nav.hn .btn{background:#F4F1EA;color:#2F3D33;border-color:#F4F1EA}
+nav.hn .short{display:none}
+:root[data-targets="large"] nav.hn .links a{padding:12px 4px;display:inline-flex;align-items:center;min-height:52px}
+@media(max-width:1320px){:root[data-font] nav.hn .links{display:none}}
+:root[data-font] nav.hn .btn{font-size:14px;padding:0 18px}
+nav.hn.tight .links{display:none}
+nav.hn.tight2 .wrap{flex-wrap:wrap!important;row-gap:10px!important;padding-top:10px!important;padding-bottom:10px!important}
+nav.hn.tight2 .logo{flex-basis:100%}
+@media(max-width:860px){nav.hn .links{display:none}}
+@media(max-width:600px){nav.hn .nav-lang{display:none!important}}
+@media(max-width:480px){nav.hn .long{display:none}nav.hn .short{display:inline}nav.hn .logo{font-size:23px}nav.hn .wrap{gap:12px!important}}
+/* the bottom "try free" bar already carries the offer on phones, so the header button is not repeated there */
+@media(max-width:860px){body:has(.sticky-cta) nav.hn .btn{display:none}}
+
+/* footer */
+footer.hf{background:var(--bg)!important;color:var(--soft)!important;padding:48px 0 110px!important;font-size:14px;text-align:left;border-top:1px solid var(--line)}
+footer.hf .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-start;max-width:1180px!important;margin:0 auto;padding:0 max(5vw,20px)!important}
+footer.hf .logo{font-family:var(--serif);font-weight:500;font-size:26px;color:var(--ink);white-space:nowrap}
+footer.hf .fl{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer.hf a{color:inherit!important;opacity:1}
+footer.hf .fl a{text-decoration:none}
+footer.hf .fl a:hover{color:var(--ink)!important}
+footer.hf :focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+footer.hf .social-row{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0;justify-content:flex-start}
+footer.hf .social-row a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)!important;text-decoration:none;transition:border-color .2s}
+footer.hf .social-row a:hover{border-color:var(--acc)}
+footer.hf .social-row svg{width:19px;height:19px;display:block}
+footer.hf .foot-lang{margin:22px 0 0;position:relative}
+footer.hf .foot-lang .lang-btn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card-p);color:var(--ink);font:500 13px/1 var(--sans);letter-spacing:.08em;cursor:pointer}
+footer.hf .foot-lang .lang-menu{top:auto;bottom:calc(100% + 8px);left:0;right:auto}
+footer.hf .private.foot{flex-basis:100%;margin:0;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+footer.hf .dotc{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px color-mix(in srgb,var(--sage) 18%,transparent)}
+footer.hf .disc{flex-basis:100%;max-width:62em;margin:0}
+footer.hf .sig{flex-basis:100%;margin:8px 0 0;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink)}
+footer.hf .sig span{margin-left:6px;color:var(--terra)}
+footer.hf .copy{flex-basis:100%;font-size:12.5px;color:var(--soft);margin:10px 0 0}
+:root[data-targets="large"] footer.hf .fl a{padding:12px 4px;display:inline-flex;align-items:center;min-height:52px}
+:root[data-links="underline"] footer.hf .social-row a{text-decoration:none!important}
+@media(max-width:600px){footer.hf .foot-lang .lang-menu{position:fixed;left:12px;right:12px;top:72px;bottom:auto;max-width:none;max-height:calc(100vh - 88px);overflow:auto}}
+/* the other pages' own styles give some paragraphs big padding; the footer keeps the home page's spacing */
+footer.hf{line-height:1.6}
+footer.hf p{padding:0!important;line-height:1.6}
+footer.hf .private.foot{margin:0!important}
+/* page buttons in the home page's colours and shape: solid ones in deep green, quiet ones outlined */
+.btn-pill{min-height:48px;padding:12px 28px;border:1px solid rgba(43,43,43,.22);color:#2B2B2B;font-size:15px;letter-spacing:.2px}
+.btn-pill:hover{background:transparent;color:#2B2B2B;border-color:#2F3D33;transform:translateY(-1px)}
+.btn-pill.solid,.closing-cta .btn-pill.solid{background:#2F3D33;border-color:#2F3D33;color:#F4F1EA}
+.btn-pill.solid:hover,.closing-cta .btn-pill.solid:hover{background:#2F3D33;border-color:#2F3D33;color:#F4F1EA}
+:root[data-theme=dark] .btn-pill{color:#F1EDE6;border-color:rgba(241,237,230,.3)}
+:root[data-theme=dark] .btn-pill.solid{background:#F4F1EA;color:#2F3D33;border-color:#F4F1EA}
+:root[data-targets="large"] .btn-pill{min-height:58px}
