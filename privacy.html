@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-itunes-app" content="app-id=6811610389">
 <title>Privacy Policy | The Veda Circle</title>
 <meta name="description" content="Privacy Policy for The Veda Circle website and app: what data is collected, how it's protected, and your rights under GDPR and UK GDPR.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -30,8 +31,9 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="luxe.css">
 <link rel="stylesheet" href="depth.css">
+<link rel="stylesheet" href="refresh.css">
 </head>
-<body>
+<body data-legal>
 
 <nav>
   <div class="wrap">
@@ -40,14 +42,15 @@
       <circle class="mi-mid" cx="100" cy="100" r="58" fill="none" stroke-width="6"></circle>
       <circle class="mi-inner" cx="100" cy="100" r="36" fill="none" stroke-width="6"></circle>
       <circle class="mi-center" cx="100" cy="100" r="14"></circle>
-    </svg><span class="wordmark-caps">THE VEDA</span><span class="wordmark-italic">Circle</span></a>
+    </svg><span class="wordmark-caps">THE VEDA</span><span class="wordmark-italic">Circle</span><sup class="tm" aria-hidden="true" style="font-family:Inter,-apple-system,sans-serif;font-size:.42em;font-style:normal;letter-spacing:0;vertical-align:super;line-height:0;margin-left:-10px;align-self:flex-start;margin-top:.15em;opacity:.75">™</sup></a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="conditions.html">Conditions</a></li>
       <li><a href="faq.html">FAQ</a></li>
       <li><a href="index.html#contact">Contact</a></li>
-      <li><a class="nav-cta" href="index.html#plans">Try 14 days free</a></li>
+      <li><a class="nav-cta" data-start href="index.html#plans">Try 14 days free</a></li>
+      <li class="nav-lang"><div class="lang-host" data-lang-host></div></li>
     </ul>
     <span class="nav-tag">Est. Malta</span>
   </div>
@@ -56,6 +59,7 @@
 <header class="page-header">
   <div class="wrap">
     <div class="hero-copy legal-header-copy">
+      <p class="label-caps page-label">Legal</p>
       <h1>Privacy</h1>
       <p class="subhead">
         This page covers two things: this website (signing up for email updates),
@@ -109,7 +113,7 @@
   <div class="wrap">
     <div class="legal-inner">
       <h2 class="section-heading" style="margin-bottom:8px;">The Veda Circle App</h2>
-      <p class="legal-meta">Privacy Policy &middot; Effective Date: 27 November 2026 &middot; Version 1.6</p>
+      <p class="legal-meta">Privacy Policy &middot; Effective Date: 8 December 2026 &middot; Version 1.7</p>
 
       <h2 style="margin-top:0;">1. Who We Are</h2>
 
@@ -121,9 +125,9 @@
 
       <p>One thing to be aware of: on an iPhone, if you have iCloud backup switched on in your device settings, the App's data may be included in that backup. That is controlled by your device settings and handled by Apple under its own terms. It is not something the App or we do. On Android, the App asks Android not to include its data in your Google backup. The App also lets you save a full backup file yourself (More, then Save a full backup). That file stays wherever you choose to put it, and we never receive it.</p>
 
-      <p>The one exception to the App's offline design is a narrow, specific check needed to confirm your subscription is active, described precisely in Section 3. That check never includes any health content and is not tied to your name, email, or any identity we hold.</p>
+      <p>The exceptions to the App's offline design are a narrow, specific check needed to confirm your subscription is active, and a once-a-day check for a newer version of the App, both described precisely in Section 3. Neither check includes any health content, and neither is tied to your name, email, or any identity we hold.</p>
 
-      <h2>3. The One Network Call the App Makes: Subscription Verification</h2>
+      <h2>3. What the App Sends: Subscription Verification and the Update Check</h2>
 
       <p>To offer paid subscriptions, the App uses RevenueCat, a third-party subscription-management service, to check whether your subscription is currently active and to load the available plans and prices. This check sends:</p>
 
@@ -134,9 +138,11 @@
         <li>As with any internet request, your device's IP address is visible to the service that receives the request</li>
       </ul>
 
-      <p>RevenueCat forwards the receipt to Apple's or Google's servers to validate it and returns a yes or no "is this subscription active" result to the App. This is the only data that leaves your device on the App's own initiative, and the only reason it does so. No cycle data, symptoms, moods, journal entries, photos, medications, condition logs, or any other content you log is included in this call, sent to RevenueCat, or sent anywhere else by the App. The App has no network-sending code path for that data; the billing check is technically separate from everything else in the App.</p>
+      <p>RevenueCat forwards the receipt to Apple's or Google's servers to validate it and returns a yes or no "is this subscription active" result to the App. Apart from the update check described below, this is the only data that leaves your device on the App's own initiative. No cycle data, symptoms, moods, journal entries, photos, medications, condition logs, or any other content you log is included in this call, sent to RevenueCat, or sent anywhere else by the App. The App has no network-sending code path for that data; the billing check is technically separate from everything else in the App.</p>
 
       <p>If you start the 14-day free trial, the same check tells the App that the trial is active. The trial, when it ends, and any charge afterwards are handled by Apple or Google, not by us.</p>
+
+      <p>Update check. Once a day, the App reads one small public file on our website that lists the newest version number of the App, so it can tell you when an update is ready. This is a plain request for that file: nothing you log, no name, no ID and no account details are sent. As with any website visit, our website host, Vercel, sees the technical details any internet connection shows, such as your IP address. When you open a how-to guide, the App may also load the current list of how-to videos from our website in the same way.</p>
 
       <p>We do not collect your name or email as part of this check. Separately, when you subscribe, Apple or Google handle your purchase and payment details directly as part of their own standard in-store checkout. That transaction is between you and Apple or Google, and we do not collect or see your payment details, name, or email through it.</p>
 
@@ -180,11 +186,11 @@
 
       <h2>8. Legal Basis for the Subscription Check</h2>
 
-      <p>The limited data described in Section 3 is processed on the basis of contractual necessity (GDPR Article 6(1)(b)) and is necessary to provide the paid Subscription you have chosen to purchase and to verify your entitlement to continued access.</p>
+      <p>The limited data described in Section 3 is processed on the basis of contractual necessity (GDPR Article 6(1)(b)) and is necessary to provide the paid Subscription you have chosen to purchase and to verify your entitlement to continued access. The once-a-day update check, and loading the how-to video list when you open a guide, rest on our legitimate interest (GDPR Article 6(1)(f)) in letting you know when a newer version of the App is available and in showing up-to-date help; they include no personal data beyond the technical details any internet connection shows.</p>
 
       <h2>9. Your Rights</h2>
 
-      <p>Subject to conditions and exceptions under applicable law, you have the right to access, rectify, erase, restrict, or object to processing of any personal data we hold, to data portability, to withdraw consent, and to lodge a complaint with a supervisory authority. In practice, given Sections 4 and 5, this applies only to the narrow subscription-verification data described in Section 3 and to any email address you give us through our website (Section 16).</p>
+      <p>Subject to conditions and exceptions under applicable law, you have the right to access, rectify, erase, restrict, or object to processing of any personal data we hold, to data portability, to withdraw consent, and to lodge a complaint with a supervisory authority. In practice, given Sections 4 and 5, this applies only to the narrow subscription-verification and update-check data described in Section 3 and to any email address you give us through our website (Section 16).</p>
 
       <p>Even the subscription-verification data is not linked to your identity on our side, so in most cases there is nothing further for us to look up, disclose, or delete beyond what RevenueCat itself may hold against the anonymous ID. You can contact RevenueCat directly, or ask us to make that request on your behalf, at hello@thevedacircle.com.</p>
 
@@ -195,7 +201,7 @@
       <ul>
         <li>RevenueCat (subscription and receipt validation service) receives the anonymous ID, receipt data, platform, app version, and the technical information described in Section 3.</li>
         <li>Apple (App Store) and Google (Google Play) receive and validate purchase receipts, and separately process your purchase as your own store transaction. For their own store-level purchaser records they act as independent controllers, and we do not collect or see those records.</li>
-        <li>Vercel Inc. (website hosting and visit counting) hosts our website, so it receives the technical information your browser sends with every page request, including your IP address. It also provides the Web Analytics service we use to count visits to the website (Section 16). Vercel receives nothing from the App and nothing you log in the App.</li>
+        <li>Vercel Inc. (website hosting and visit counting) hosts our website, so it receives the technical information your browser sends with every page request, including your IP address. It also provides the Web Analytics service we use to count visits to the website (Section 16). From the App, Vercel receives only the update check and the how-to video list request described in Section 3, never anything you log.</li>
       </ul>
 
       <p>Data read from Apple Health, where you choose to connect it, is not included in anything described in this Section. It stays on your device and is not shared with us or with any third party. See Section 5. We do not use analytics or advertising SDKs in the App.</p>
@@ -206,13 +212,13 @@
 
       <ul>
         <li>RevenueCat (USA): protected by Standard Contractual Clauses (SCCs, Module 2: Controller-to-Processor) under GDPR Article 46 and the UK GDPR, as documented in RevenueCat's Data Processing Addendum (effective August 2026, available at https://www.revenuecat.com/privacy). RevenueCat's sub-processors are listed in that Addendum. RevenueCat maintains SOC 2 Type II certification.</li>
-        <li>Vercel Inc. (USA): website hosting and anonymous visit counting, for the website only and not for the App. Vercel states that it participates in the EU-U.S. Data Privacy Framework.</li>
+        <li>Vercel Inc. (USA): website hosting and anonymous visit counting, and the App's update check and how-to video list described in Section 3. Vercel states that it participates in the EU-U.S. Data Privacy Framework.</li>
         <li>Apple and Google (USA): receipt validation takes place under Apple's and Google's own developer terms and data processing terms, which apply to registered developers.</li>
       </ul>
 
       <h2>12. Data Retention</h2>
 
-      <p>We do not receive and therefore do not retain your logged health content. Subscription-verification data is retained by RevenueCat and the app stores under their own retention practices; we do not separately store a copy. Email addresses given through our website are kept until you ask us to remove them or unsubscribe. Website visit counts are shown to us as anonymous totals, and we do not keep records of individual visitors. Vercel retains the technical records it needs to host and count visits to the website under its own retention practices.</p>
+      <p>We do not receive and therefore do not retain your logged health content. Subscription-verification data is retained by RevenueCat and the app stores under their own retention practices; we do not separately store a copy. Email addresses given through our website are kept until you ask us to remove them or unsubscribe. Website visit counts are shown to us as anonymous totals, and we do not keep records of individual visitors. Vercel retains the technical records it needs to host and count visits to the website, and to answer the App's update check, under its own retention practices.</p>
 
       <h2>13. Security</h2>
 
@@ -220,7 +226,7 @@
 
       <h2>14. Children and Age</h2>
 
-      <p>The App is intended for adults aged 18 or over (or the age of legal majority in your country if higher), as set out in our Terms and Conditions. It is not directed at children. The App collects no personal information beyond the anonymous subscription check described in Section 3.</p>
+      <p>The App is intended for adults aged 18 or over (or the age of legal majority in your country if higher), as set out in our Terms and Conditions. It is not directed at children. The App collects no personal information beyond the anonymous subscription check and the update check described in Section 3.</p>
 
       <h2>15. Data Breach Notification</h2>
 
@@ -245,13 +251,14 @@
       <h2>Version History</h2>
 
       <ul>
-        <li>Version 1.0, 11 September 2026: Initial issue Approved by Sarah Lesley Hughes.</li>
-        <li>Version 1.1, 23 October 2026: Clarified device backup wording; added IP address visibility, other on-device features, automated processing, website and waitlist sections; Apple Health only (Health Connect removed pending release); aligned Apple and Google roles; aligned age with Terms; corrected typographical errors and VAT number format; contact given as email and 'Malta' only Approved by Sarah Lesley Hughes.</li>
+        <li>Version 1.0, 11 September 2026: Initial issue. Approved by Sarah Lesley Hughes.</li>
+        <li>Version 1.1, 23 October 2026: Clarified device backup wording; added IP address visibility, other on-device features, automated processing, website and waitlist sections; Apple Health only (Health Connect removed pending release); aligned Apple and Google roles; aligned age with Terms; corrected typographical errors and VAT number format; contact given as email and 'Malta' only. Approved by Sarah Lesley Hughes.</li>
         <li>Version 1.2, 5 November 2026: Apple Health wording corrected to step count and sleep only (the App does not read exercise data); iPhone and Android backup wording corrected, and the full backup file you save yourself added; phone step counter added to on-device features. Website section updated to cover email updates (replacing the waitlist and newsletter), choices saved in the visitor's own browser, our database provider, and the removal of external font and script loading; free trial added to the subscription check; contact wording extended to feedback and working together. Approved by Sarah Lesley Hughes.</li>
         <li>Version 1.3, 6 November 2026: Email provider MailerLite added to the website section alongside Supabase; email open tracking switched off. Approved by Sarah Lesley Hughes.</li>
         <li>Version 1.4, 11 November 2026: Website section updated to cover anonymous counting of website visits using Vercel Web Analytics, which uses no cookies, and to name Vercel Inc. as our website hosting provider; Vercel added to Sections 10, 11 and 12. Wording that said the website used no analytics, and that no other company could see your IP address when a page loads, corrected. The App is unchanged. Approved by Sarah Lesley Hughes.</li>
         <li>Version 1.5, 17 November 2026: Website email sign-up wording updated: the website now offers a weekly newsletter instead of a waitlist, and no longer refers to an email about the iPhone launch. The App is unchanged. Approved by Sarah Lesley Hughes.</li>
         <li>Version 1.6, 27 November 2026: Wording only: “predictions” now reads “estimates”, because the App works out likely dates from your own past entries. No change to how your data is used. Approved by Sarah Lesley Hughes.</li>
+        <li>Version 1.7, 8 December 2026: Section 3 now describes the once-a-day check on our website for a newer version of the App, and the list of how-to videos the App may load when you open a guide, with the related lines in Sections 2, 8, 9, 10, 11, 12 and 14 updated to match. Nothing you log is sent. Approved by Sarah Lesley Hughes.</li>
       </ul>
     </div>
   </div>
@@ -259,7 +266,7 @@
 <section class="closing-cta">
   <div class="wrap">
     <p>Ready when you are. Every plan starts with 14 days free, and you can cancel any time.</p>
-    <div class="cta-line"><a class="btn-pill solid" href="index.html#plans">Start your 14-day free trial</a>
+    <div class="cta-line"><a class="btn-pill solid" data-start href="index.html#plans">Start your 14-day free trial</a>
     <p>Or go straight to the <a href="https://www.thevedacircle.com/iphone/">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.thevedacircle.app">Google Play</a>.</p></div>
   </div>
 </section>
@@ -272,7 +279,7 @@
       <circle class="mi-mid" cx="100" cy="100" r="58" fill="none" stroke-width="6"></circle>
       <circle class="mi-inner" cx="100" cy="100" r="36" fill="none" stroke-width="6"></circle>
       <circle class="mi-center" cx="100" cy="100" r="14"></circle>
-    </svg><span class="wordmark-caps">THE VEDA</span><span class="wordmark-italic">Circle</span></span>
+    </svg><span class="wordmark-caps">THE VEDA</span><span class="wordmark-italic">Circle</span><sup class="tm" aria-hidden="true" style="font-family:Inter,-apple-system,sans-serif;font-size:.42em;font-style:normal;letter-spacing:0;vertical-align:super;line-height:0;margin-left:-10px;align-self:flex-start;margin-top:.15em;opacity:.75">™</sup></span>
     <p class="philosophy">Your body. Your data. Your choice.</p>
     <div class="social-row">
       <a href="https://instagram.com/the_veda__circle" target="_blank" rel="noopener" aria-label="Instagram">
@@ -299,7 +306,7 @@
   </div>
 </footer>
 
-<a class="sticky-cta" href="index.html#plans">Try free for 14 days</a>
+<a class="sticky-cta" data-start href="index.html#plans">Try free for 14 days</a>
 <script>
   if ('IntersectionObserver' in window) {
     const revealEls = document.querySelectorAll('.reveal');
@@ -318,5 +325,8 @@
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="start.js"></script>
+<script src="i18n.js"></script>
+<script src="currency.js"></script>
 </body>
 </html>

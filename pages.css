@@ -21,6 +21,3 @@
 .cond-card span { font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
 .cond-card:hover { border-color: var(--sage); }
 .fine-note { margin-top: 10px; max-width: 60ch; margin-left: auto; margin-right: auto; }
-main a.cond-card, main a.cond-card:hover, main .link-chips a, main .link-chips a:hover { text-decoration: none !important; }
-main .link-chips a { color: var(--sage-deep) !important; }
-main .link-chips a:hover { color: #fff !important; }

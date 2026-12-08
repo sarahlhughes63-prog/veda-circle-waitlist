@@ -1,0 +1,99 @@
+/* Readability refresh, 7 Dec 2026: the same rules as the new homepage, on every page.
+   Stronger headings (Cormorant at weight 500), deeper ink, text that always wraps whole words. */
+@font-face{font-family:'Cormorant Garamond';src:url(cormorant-garamond-latin-var.woff2) format('woff2');font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';src:url(cormorant-garamond-latin-var-italic.woff2) format('woff2');font-weight:500 700;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root:not([data-font]) :is(h1,h2,h3,h4,.pillar-label,.cta-line,blockquote,.subhead em){font-weight:500}
+:is(h1,h2,h3,h4){text-wrap:balance;color:var(--ink)}
+.pillar-label{color:var(--sage-deep)!important}
+p,li,dd,blockquote{text-wrap:pretty}
+body{overflow-wrap:break-word;hyphens:manual}
+:root[data-theme="dark"] :is(h1,h2,h3,h4){color:inherit}
+:root[data-theme="dark"] .pillar-label{color:inherit!important}
+/* Start window (QR codes on computers) */
+.getapp{border:0;border-radius:28px;padding:40px clamp(22px,4vw,44px) 30px;max-width:min(520px,92vw);background:var(--cream,#faf7f0);color:var(--ink);text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
+.getapp::backdrop{background:rgba(30,36,32,.45);backdrop-filter:blur(4px)}
+.getapp h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,40px);margin:0}
+.getapp h2 em{color:var(--copper)}
+.ga-k{font-size:14px;color:var(--sage-deep);margin:0 0 10px}
+.ga-p{color:var(--ink);opacity:.8;margin:14px auto 0;max-width:30em}
+.ga-codes{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:26px 0 0}
+.ga-codes a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ga-codes img{width:150px;height:150px;border-radius:14px;background:#fff;padding:8px;border:1px solid var(--line)}
+.ga-fine{font-size:12.5px;opacity:.75;margin:22px 0 0}
+.ga-x{position:absolute;top:12px;right:14px;width:44px;height:44px;border:0;background:none;font-size:26px;color:inherit;opacity:.7;cursor:pointer}
+/* Your first week, on condition pages */
+.first-week{padding:56px 0 28px}
+.first-week h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.6vw,2.8rem);margin:0 0 6px}
+.first-week h2 em{color:var(--copper)}
+.first-week .fw-lede{margin:0 0 22px;opacity:.8}
+.fw-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fw-steps li{border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;background:color-mix(in srgb,#fff 55%,transparent)}
+.fw-steps b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.35rem;color:var(--sage-deep);margin-bottom:6px}
+.fw-steps span{display:block;line-height:1.55}
+@media(max-width:760px){.fw-steps{grid-template-columns:1fr}}
+/* Aman-style quiet labels and magazine quotes, 7 Dec 2026 (matches the homepage) */
+.label-caps{font-weight:500;letter-spacing:.2em}
+.page-label{margin:0 0 20px;color:var(--sage-deep)}
+:root[data-theme="dark"] .page-label{color:inherit;opacity:.8}
+.quote{border-left:0;padding-left:0;padding-top:26px;border-top:1px solid var(--line);font-size:clamp(1.45rem,2.2vw,1.8rem);line-height:1.32}
+.quote + .quote{margin-top:44px}
+
+/* Text and colour panel fits on small phones */
+@media(max-width:600px){.font-panel{position:fixed!important;left:12px!important;right:12px!important;top:72px!important;width:auto!important;max-width:none!important;max-height:calc(100vh - 88px)!important}}
+
+/* One breath everywhere: 4 seconds in, 6 seconds out, the same pace as "Breathe with me" on the homepage */
+@keyframes vc-breath{0%,100%{transform:scale(1);opacity:1}40%{transform:scale(1.07);opacity:.55}}
+.mark-icon .mi-bold{transform-origin:100px 100px;transform-box:view-box;animation:vc-breath 10s ease-in-out infinite}
+.mark-icon .mi-mid{transform-origin:100px 100px;transform-box:view-box;animation:vc-breath 10s .4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.mark-icon .mi-bold,.mark-icon .mi-mid{animation:none}}
+
+[data-motion="reduce"] .mark-icon circle{animation:none!important}
+
+/* Design pass, 7 Dec: every inner page sits on one centred column, like the homepage,
+   so the heading, the white card, "Your first week" and the buttons all line up */
+nav .wrap, footer .wrap, .page-header .wrap, main > section > .wrap { max-width: 1100px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+.legal-pillars .wrap { max-width: 824px; }
+/* the rings in the page heading sit fully on screen and breathe at the same pace as everywhere else */
+@keyframes vc-ring { 0%, 100% { transform: translateY(-50%) scale(.78); } 40% { transform: translateY(-50%) scale(.83); } }
+.page-header::after { transform: translateY(-50%) scale(.78); }
+@media (min-width: 701px) { .page-header::after { right: max(110px, calc((100vw - 1100px) / 2 + 40px)); } }
+.page-header::after { animation: vc-ring 10s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .page-header::after { animation: none; } }
+[data-motion="reduce"] .page-header::after { animation: none !important; }
+
+/* language picker beside Aa (same eight languages as the app) */
+.nav-lang { list-style: none; display: flex; align-items: center; }
+.lang-host { display: flex; align-items: center; flex-shrink: 0; }
+.lang-pick { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 44px; min-width: 48px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); font: 500 13px/1 'Inter', sans-serif; letter-spacing: .08em; cursor: pointer; }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { border-color: var(--sage-deep); }
+:root[data-targets="large"] .lang-btn { min-height: 52px; height: auto; }
+.lang-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; list-style: none; margin: 0; padding: 8px; min-width: 200px; max-width: min(260px, calc(100vw - 24px)); background: var(--card, #fff); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 48px -24px rgba(30, 30, 30, .4); }
+.lang-menu li { list-style: none; margin: 0; }
+.lang-menu button { display: block; width: 100%; text-align: left; font: inherit; font-size: 16px; color: inherit; background: none; border: 0; border-radius: 10px; padding: 10px 12px; min-height: 44px; cursor: pointer; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: var(--cream); }
+.lang-menu button[aria-current="true"] { font-weight: 600; }
+.lang-menu button[aria-current="true"]::after { content: " ✓"; color: var(--copper); }
+.lang-note { font-size: 12.5px; color: var(--ink-soft, #5A5A5A); padding: 8px 12px 4px; border-top: 1px solid var(--line); margin-top: 6px; line-height: 1.4; }
+@media (max-width: 600px) { .lang-btn svg { display: none; } .lang-btn { padding: 0 10px; } .lang-menu { position: fixed; left: 12px; right: 12px; top: 72px; max-width: none; max-height: calc(100vh - 88px); overflow: auto; } }
+
+/* phones: one calm line for the logo, language and Aa, then the page links on one quiet line.
+   The green "Try" button lives in the bar at the bottom of the screen, so it is not repeated at the top. */
+@media (max-width: 600px) {
+  nav .wrap { flex-direction: row !important; flex-wrap: wrap; align-items: center; justify-content: flex-start !important; gap: 10px 8px; }
+  nav .brand-mark { flex: 0 1 auto; min-width: 0; margin-right: auto; }
+  nav .brand-mark .mark-icon { width: 28px; height: 28px; }
+  nav .nav-links > li.nav-lang, nav .nav-links > li.font-menu { margin: 0 !important; padding: 0 !important; }
+  nav .nav-links > li:not(.nav-lang):not(.font-menu) { margin: 0 4px 0 0 !important; }
+  nav .wrap { padding-left: 18px !important; padding-right: 18px !important; }
+  nav .brand-mark .wordmark-caps { letter-spacing: .12em; }
+  nav .nav-links { display: contents; }
+  nav .nav-links > li { order: 3; }
+  nav .nav-links > li.nav-lang, nav .nav-links > li.font-menu { order: 1; }
+  nav .wrap::after { content: ""; flex-basis: 100%; height: 0; order: 2; }
+  nav .nav-links > li > a:not(.nav-cta) { font-size: 14.5px; padding: 6px 2px; min-height: 0; }
+  nav .nav-links > li:has(> .nav-cta) { order: 4; }
+  body:has(.sticky-cta) nav .nav-links > li:has(> .nav-cta) { display: none; }
+}
+
+.legal-lang-note { max-width: 824px; margin: 24px auto 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card, #fff); font-size: .95rem; box-sizing: border-box; width: calc(100% - 40px); }

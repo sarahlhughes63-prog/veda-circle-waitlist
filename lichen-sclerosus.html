@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-itunes-app" content="app-id=6811610389">
 <title>Lichen Sclerosus Tracker App: Itch and Symptom Diary | The Veda Circle</title>
 <meta name="description" content="Record itching and symptoms with The Veda Circle, a private lichen sclerosus tracker app. A clear record to bring to your doctor. Your data stays on your phone.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -117,6 +118,7 @@
 <link rel="stylesheet" href="luxe.css">
 <link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="depth.css">
+<link rel="stylesheet" href="refresh.css">
 </head>
 <body>
 
@@ -127,14 +129,15 @@
       <circle class="mi-mid" cx="100" cy="100" r="58" fill="none" stroke-width="6"></circle>
       <circle class="mi-inner" cx="100" cy="100" r="36" fill="none" stroke-width="6"></circle>
       <circle class="mi-center" cx="100" cy="100" r="14"></circle>
-    </svg><span class="wordmark-caps">THE VEDA</span><span class="wordmark-italic">Circle</span></a>
+    </svg><span class="wordmark-caps">THE VEDA</span><span class="wordmark-italic">Circle</span><sup class="tm" aria-hidden="true" style="font-family:Inter,-apple-system,sans-serif;font-size:.42em;font-style:normal;letter-spacing:0;vertical-align:super;line-height:0;margin-left:-10px;align-self:flex-start;margin-top:.15em;opacity:.75">™</sup></a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="conditions.html">Conditions</a></li>
       <li><a href="faq.html">FAQ</a></li>
       <li><a href="index.html#contact">Contact</a></li>
-      <li><a class="nav-cta" href="index.html#plans">Try 14 days free</a></li>
+      <li><a class="nav-cta" data-start href="index.html#plans">Try 14 days free</a></li>
+      <li class="nav-lang"><div class="lang-host" data-lang-host></div></li>
     </ul>
     <span class="nav-tag">Est. Malta</span>
   </div>
@@ -143,8 +146,10 @@
 <header class="page-header">
   <div class="wrap">
     <div class="hero-copy">
+      <p class="label-caps page-label">Condition guide</p>
       <h1>Lichen sclerosus, noted privately.</h1>
       <p class="subhead">A discreet place to record how your skin feels, so appointments start from a clear picture.</p>
+      <a class="btn-pill hero-try" data-start href="index.html#plans" style="margin-top:24px">Try free for 14 days</a>
     </div>
   </div>
 </header>
@@ -163,7 +168,7 @@
     </div>
     <div class="pillar-row">
       <h2 class="pillar-label">What you can record in The Veda Circle</h2>
-      <div class="pillar-desc"><ul class="plain-list"><li>How much you itched today</li><li>Anything else you noticed, in your own words</li><li>Photos of symptoms, if you want them, saved only on your phone</li></ul></div>
+      <div class="pillar-desc"><ul class="plain-list"><li>How much you itched today</li><li>Anything else you noticed, in your own words</li><li>Photos of symptoms, if you want them, saved only on your phone</li></ul><figure class="rep-shot" style="margin:22px 0 0;max-width:240px"><img src="shot-journal-tab.webp" width="900" height="1957" loading="lazy" decoding="async" alt="The journal screen of The Veda Circle, for writing in your own words, with an optional prompt" style="display:block;width:100%;height:auto;border-radius:22px;border:1px solid rgba(0,0,0,.08);box-shadow:0 24px 50px -30px rgba(40,50,40,.45)"><figcaption style="font-size:13.5px;color:var(--soft,#6b665d);margin-top:10px;line-height:1.45">A screen from the app. Any entries shown are examples.</figcaption></figure></div>
     </div>
     <div class="pillar-row">
       <h2 class="pillar-label">Taking it to your appointment</h2>
@@ -176,11 +181,23 @@
   </div>
 </section>
 
+<section class="first-week" aria-labelledby="fw-h">
+  <div class="wrap">
+    <h2 id="fw-h">Your first <em>week.</em></h2>
+    <p class="fw-lede">Three small steps. Nothing is charged for 14&nbsp;days, and everything you log stays on your phone.</p>
+    <ol class="fw-steps">
+      <li><b>Today</b><span>Start your free trial on your phone.</span></li>
+      <li><b>Days 2 to 6</b><span>Log how much you itched. About thirty seconds a day. Skip anything you like.</span></li>
+      <li><b>Day 7</b><span>Open Insights and see your first week in pictures.</span></li>
+    </ol>
+  </div>
+</section>
+
 <section class="page-cta">
   <div class="wrap">
     <p class="cta-lead">Keep a private record of your symptoms, then take one clear report to your doctor.</p>
-    <div class="cta-line"><a class="btn-pill solid" href="index.html#plans">Try free for 14 days</a>
-    <p>Every plan starts with 14 days free. Cancel any time. Available now on the <a href="https://www.thevedacircle.com/iphone/">App Store</a> (UK and Europe) and <a href="https://play.google.com/store/apps/details?id=com.thevedacircle.app">Google Play</a>.</p></div>
+    <div class="cta-line"><a class="btn-pill solid" data-start href="index.html#plans">Try free for 14 days</a>
+    <p>Every plan starts with 14 days free. Cancel any time. Available now on the <a href="https://www.thevedacircle.com/iphone/">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.thevedacircle.app">Google Play</a>.</p></div>
   </div>
 </section>
 
@@ -224,7 +241,7 @@
 <section class="closing-cta">
   <div class="wrap">
     <p>Ready when you are. Every plan starts with 14 days free, and you can cancel any time.</p>
-    <div class="cta-line"><a class="btn-pill solid" href="index.html#plans">Start your 14-day free trial</a>
+    <div class="cta-line"><a class="btn-pill solid" data-start href="index.html#plans">Start your 14-day free trial</a>
     <p>Or go straight to the <a href="https://www.thevedacircle.com/iphone/">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.thevedacircle.app">Google Play</a>.</p></div>
   </div>
 </section>
@@ -237,7 +254,7 @@
       <circle class="mi-mid" cx="100" cy="100" r="58" fill="none" stroke-width="6"></circle>
       <circle class="mi-inner" cx="100" cy="100" r="36" fill="none" stroke-width="6"></circle>
       <circle class="mi-center" cx="100" cy="100" r="14"></circle>
-    </svg><span class="wordmark-caps">THE VEDA</span><span class="wordmark-italic">Circle</span></span>
+    </svg><span class="wordmark-caps">THE VEDA</span><span class="wordmark-italic">Circle</span><sup class="tm" aria-hidden="true" style="font-family:Inter,-apple-system,sans-serif;font-size:.42em;font-style:normal;letter-spacing:0;vertical-align:super;line-height:0;margin-left:-10px;align-self:flex-start;margin-top:.15em;opacity:.75">™</sup></span>
     <p class="philosophy">Your body. Your data. Your choice.</p>
     <div class="social-row">
       <a href="https://instagram.com/the_veda__circle" target="_blank" rel="noopener" aria-label="Instagram">
@@ -279,8 +296,11 @@
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('revealed'));
   }
 </script>
-<a class="sticky-cta" href="index.html#plans">Try free for 14 days</a>
+<a class="sticky-cta" data-start href="index.html#plans">Try free for 14 days</a>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="start.js"></script>
+<script src="i18n.js"></script>
+<script src="currency.js"></script>
 </body>
 </html>

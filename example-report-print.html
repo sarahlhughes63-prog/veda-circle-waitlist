@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Example report with made-up entries | The Veda Circle</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts.css">
+<style>
+@page { size: A4; margin: 11mm 14mm 10mm; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:'Inter',Arial,sans-serif; font-size:9.4pt; line-height:1.42; color:#2B2B2B; background:#F9F7F2; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.brand { display:flex; align-items:center; justify-content:space-between; gap:6mm; border-bottom:1px solid #D9D3C6; padding-bottom:3.5mm; margin-bottom:3.5mm; }
+.brand img { height:38px; }
+.brand span { font-size:8pt; letter-spacing:.14em; text-transform:uppercase; color:#6C6862; text-align:right; }
+.ex { border:1px solid #C9B9A6; background:#F3ECE2; border-radius:2.5mm; padding:2.6mm 4mm; margin:0 0 3.5mm; font-size:8.8pt; color:#55534F; }
+.ex b { color:#8A4B3A; font-weight:600; letter-spacing:.02em; }
+.kick { font-size:7.6pt; letter-spacing:.16em; text-transform:uppercase; color:#8A6A3A; margin:0 0 1mm; }
+h1 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:400; font-size:24pt; line-height:1.05; margin:0 0 1mm; }
+.lede { font-size:9.4pt; color:#55534F; margin:0 0 3mm; }
+h2 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; font-size:14.5pt; line-height:1.15; margin:0 0 1.6mm; color:#4C5A45; }
+.card { border:1px solid #D9D3C6; border-radius:3mm; padding:3mm 4.2mm; background:#fff; margin:0 0 3mm; break-inside:avoid; }
+.card.lead { border-left:3px solid #7C8C74; }
+.chips { display:flex; flex-wrap:wrap; gap:2mm; margin:2.2mm 0 0; padding:0; list-style:none; }
+.chips li { border:1px solid #D9D3C6; border-radius:99px; padding:.7mm 3mm; font-size:8.6pt; background:#F9F7F2; }
+.quote { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:13.5pt; font-variant-numeric:lining-nums; line-height:1.25; margin:1.5mm 0 0; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
+.cols .card { margin:0; }
+.grid { margin-bottom:3mm; }
+p { margin:0; }
+.sub { font-size:8.4pt; color:#6C6862; margin-top:1.6mm; }
+ul.pl { margin:1mm 0 0; padding-left:4.2mm; }
+ul.pl li { margin:0 0 .8mm; }
+table { width:100%; border-collapse:collapse; font-size:9pt; margin-top:1mm; }
+th, td { text-align:left; padding:.8mm 0; border-bottom:1px solid #ECE7DD; }
+th { font-weight:600; font-size:8pt; color:#6C6862; }
+td.n, th.n { text-align:right; width:22mm; font-variant-numeric:tabular-nums; }
+.bars { display:flex; align-items:flex-end; gap:3mm; margin:2.4mm 0 1mm; padding:0; list-style:none; }
+.bars li { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; font-size:8pt; color:#6C6862; }
+.bars i { display:block; width:100%; background:#A9B5A0; border-radius:1.2mm 1.2mm 0 0; }
+.bars li.now i { background:#C08A72; }
+.bars b { font-weight:600; color:#2B2B2B; font-size:8.6pt; margin-bottom:.6mm; }
+.bars span { margin-top:.8mm; white-space:normal; text-align:center; }
+.split { display:flex; gap:3mm; margin:2.2mm 0 1mm; }
+.split div { flex:1; border-radius:2mm; padding:2mm 3mm; background:#F3F0EA; }
+.split div.hi { background:#F1E4DC; }
+.split b { display:block; font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; font-size:18pt; line-height:1; color:#2B2B2B; font-variant-numeric:lining-nums; }
+.split span { font-size:8.3pt; color:#55534F; }
+.lines .line { border-bottom:1px solid #CFC9BE; height:6mm; }
+.foot { margin-top:3mm; padding-top:2.5mm; border-top:1px solid #D9D3C6; font-size:7.6pt; color:#6C6862; line-height:1.45; }
+.foot b { color:#4C5A45; }
+</style></head><body>
+
+<div class="brand"><img src="press-logo-full-dark-transparent.png" alt="The Veda Circle"><span>Example report</span></div>
+
+<p class="ex"><b>Example report with made-up entries.</b> Nothing on this page is about a real person. It shows the kind of page the app builds from your own entries, for the dates you choose.</p>
+
+<p class="kick">For your appointment</p>
+<h1>Doctor-ready report</h1>
+<p class="lede">Built from your own entries. Designed to be read in under a minute.</p>
+
+<div class="card lead">
+  <h2>Self-tracked summary</h2>
+  <p>Pain on 9 of the last 28 days, worst on day 2 of the period. Mood and energy dip in the week before the period. Headaches have been building over five cycles.</p>
+  <ul class="chips"><li>Last 28 days</li><li>1 period in this range</li><li>2 days of work missed</li></ul>
+</div>
+
+<div class="card">
+  <h2>In my own words</h2>
+  <p class="quote">“Pain on 9 of the last 28 days, worst on day 2 of my period. I missed two days of work.”</p>
+</div>
+
+<div class="cols grid">
+  <div class="card">
+    <h2>When in the cycle it comes</h2>
+    <p>Pain gathers in the final week before a period.</p>
+    <div class="split" role="img" aria-label="Average pain: 6.4 out of 10 in the week before the period, 2.3 earlier in the cycle">
+      <div class="hi"><b>6.4</b><span>Week before the period</span></div>
+      <div><b>2.3</b><span>Earlier in the cycle</span></div>
+    </div>
+    <p class="sub">Average pain out of 10. Mood and energy were steady for three weeks, then lower in the week before the period.</p>
+  </div>
+  <div class="card">
+    <h2>Headaches, cycle by cycle</h2>
+    <p>Days with headaches have gone up over time.</p>
+    <ul class="bars" aria-label="Days with headaches: cycle 1, 2 days; cycle 2, 3; cycle 3, 3; cycle 4, 5; cycle 5, 6; this cycle so far, 4">
+      <li><b>2</b><i style="height:6mm"></i><span>Cycle 1</span></li>
+      <li><b>3</b><i style="height:9mm"></i><span>Cycle 2</span></li>
+      <li><b>3</b><i style="height:9mm"></i><span>Cycle 3</span></li>
+      <li><b>5</b><i style="height:15mm"></i><span>Cycle 4</span></li>
+      <li><b>6</b><i style="height:18mm"></i><span>Cycle 5</span></li>
+      <li class="now"><b>4</b><i style="height:12mm"></i><span>Now</span></li>
+    </ul>
+    <p class="sub">This cycle so far: 4 days.</p>
+  </div>
+</div>
+
+<div class="cols grid">
+  <div class="card">
+    <h2>This cycle compared with the last</h2>
+    <table>
+      <thead><tr><th>Average out of 10</th><th class="n">Last cycle</th><th class="n">This cycle</th></tr></thead>
+      <tbody>
+        <tr><td>Symptom load</td><td class="n">6.4</td><td class="n">4.8</td></tr>
+        <tr><td>Impact on life</td><td class="n">5.9</td><td class="n">4.1</td></tr>
+        <tr><td>Pain</td><td class="n">6.1</td><td class="n">4.5</td></tr>
+        <tr><td>Mood</td><td class="n">4.2</td><td class="n">5.6</td></tr>
+        <tr><td>Energy</td><td class="n">3.9</td><td class="n">5.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Top symptoms</h2>
+    <ul class="pl">
+      <li><b>Pain:</b> 9 of 28 days, lower this cycle (4.5, down from 6.1)</li>
+      <li><b>Headaches:</b> building, 6 days last cycle</li>
+      <li><b>Also logged:</b> fatigue, bloating, cramping</li>
+    </ul>
+    <h2 style="margin-top:3mm">Notes from the appointment</h2>
+    <div class="lines"><div class="line"></div><div class="line"></div></div>
+  </div>
+</div>
+
+<div class="foot"><b>The Veda Circle</b> is a private women’s health app. Your entries stay on your phone, and it builds a report like this from them for the dates you choose. Try it free for 14 days at thevedacircle.com.<br>
+This example uses made-up entries. A real report comes only from what you log. It is not a diagnosis and not medical advice; it gives you and your doctor something real to look at together. If you are in danger or need urgent help, call your local emergency number: 112 in Malta and across the EU, or 999 in the UK.</div>
+
+</body></html>
