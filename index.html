@@ -854,7 +854,7 @@ nav .prefs-host+.btn{margin-left:0}
 .step figure.wide img{width:100%;border-radius:18px;box-shadow:0 24px 44px -26px rgba(0,0,0,.35)}
 
 /* the safety line, at the top as well as the bottom */
-.film-text .film-disc{font-size:13px!important;line-height:1.5;margin:26px auto 0!important;max-width:40em;padding-top:14px;border-top:1px solid rgba(47,61,51,.18);opacity:.85!important;animation:rise 1.4s 3s cubic-bezier(.2,.7,.2,1) both}
+.film-text .film-disc{font-size:13px!important;line-height:1.5;margin:26px auto 0!important;max-width:40em;padding-top:14px;border-top:1px solid rgba(47,61,51,.18);animation:riseDisc 1.4s 3s cubic-bezier(.2,.7,.2,1) both}
 /* the opening grows with bigger text and wider fonts, so nothing is ever cut off */
 .film{height:auto;min-height:100svh;padding:96px 0 110px}
 @media(max-width:600px){:root[data-font] .mark span{font-size:18px}:root[data-font] .mark{gap:8px;padding-right:72px}}
@@ -896,7 +896,7 @@ nav .btn,nav .links a{white-space:nowrap}
 /* calmer opening, 7 Dec: one idea, one button, one price line */
 .film-text .film-sub{font-size:clamp(17px,1.7vw,20px)!important;margin-top:18px!important}
 .film .cta .btn.light{min-height:54px;padding:0 34px;font-size:16.5px}
-.film-text .film-disc{border-top:0!important;padding-top:0!important;margin-top:22px!important;font-size:12.5px!important;opacity:.78!important}
+.film-text .film-disc{border-top:0!important;padding-top:0!important;margin-top:22px!important;font-size:12.5px!important}
 .contact{text-align:center}.contact .lede{margin-left:auto;margin-right:auto}
 .ct-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
 .ct-note{margin-top:20px;font-size:15px;color:var(--soft)}.ct-note a{color:inherit}
@@ -1046,6 +1046,22 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
 .hf-note{margin:14px 0 0}
 .hf-text .btn{margin-top:24px;white-space:normal;text-align:center;height:auto;padding-top:10px;padding-bottom:10px}
 @media(max-width:760px){.how-film{grid-template-columns:1fr}.hf-fig{width:min(300px,78%);margin:0 auto}}
+
+/* Fix 1, 14 Dec: on phones the opening showed only the disclaimer for about 2 seconds.
+   Now everything arrives together within about a second, with the same gentle rise. */
+@keyframes riseDisc{from{opacity:0;transform:translateY(22px)}to{opacity:.78;transform:none}}
+.film-text .film-disc{opacity:.78}
+.mark span{animation:rise .9s .05s cubic-bezier(.2,.7,.2,1) both}
+.film-text .greet{animation:rise .9s .1s cubic-bezier(.2,.7,.2,1) both}
+.film h1{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.film-text .film-sub{animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}
+.film .cta{animation:rise .9s .4s cubic-bezier(.2,.7,.2,1) both}
+.film-text .film-price{animation:rise .9s .5s cubic-bezier(.2,.7,.2,1) both}
+.film-text .film-priv{animation:rise .9s .6s cubic-bezier(.2,.7,.2,1) both}
+.film-text .film-disc{animation:riseDisc .9s .7s cubic-bezier(.2,.7,.2,1) both}
+.reel{animation:slowin 1.4s ease-out both,dim 1s .1s ease forwards}
+@media(prefers-reduced-motion:reduce){.film *,.reel{animation:none!important}}
+:root[data-motion="reduce"] .film *{animation:none!important}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
