@@ -1062,6 +1062,38 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
 .reel{animation:slowin 1.4s ease-out both,dim 1s .1s ease forwards}
 @media(prefers-reduced-motion:reduce){.film *,.reel{animation:none!important}}
 :root[data-motion="reduce"] .film *{animation:none!important}
+
+/* Signpost draft, 14 Dec: clearer homepage. What you can record, and quiet folds for the graphs and the story. */
+.track{margin-top:44px}
+.track-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 32px}
+.track-l li{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.track-note{margin:18px 0 0;color:var(--soft);font-size:15.5px}
+.fold{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fold>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;column-gap:20px;row-gap:6px;align-items:center;padding:26px 0}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";grid-column:2;grid-row:1 / span 3;font-family:var(--sans);font-size:26px;color:var(--sage);width:48px;height:48px;border:1px solid var(--line);border-radius:999px;display:grid;place-items:center}
+.fold[open]>summary::after{content:"\2212"}
+.fold-k{grid-column:1;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
+.fold-t{grid-column:1;font-family:var(--serif);font-size:clamp(24px,3vw,32px);line-height:1.2;overflow-wrap:anywhere}
+.fold-s{grid-column:1;color:var(--soft);font-size:15.5px;line-height:1.5}
+.fold>summary:focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:8px}
+.pt-fold{margin-top:56px}
+.pt-fold[open]>.pattern{margin-top:8px}
+.story{padding-top:72px;padding-bottom:72px}
+.story-fold>section{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+/* the name in the menu wraps instead of being cut off at the largest text sizes on phones */
+/* phones: the three steps sit as picture-and-words rows, and library cards drop their decorative drawings */
+@media(max-width:600px){
+.steps{gap:22px}
+.step{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:18px;align-items:start}
+.step figure,.step figure.wide{grid-column:1;grid-row:1 / span 5;height:auto;margin:0;padding:12px 0 0;border-radius:16px;align-items:flex-start}
+.step figure img{width:78%}.step figure.wide{padding:12px 6px}.step figure.wide img{width:100%;border-radius:10px}
+.step .n,.step h3,.step p{grid-column:2}
+.step h3{margin-top:4px}
+.read .cv{display:none}
+.free{margin-top:48px;padding-top:36px}
+}
+nav.tight3 .logo{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.15}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1095,7 +1127,7 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top">The Veda Circle<sup class="tm" aria-hidden="true">™</sup></a>
-    <div class="links"><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#learn">Library</a><a href="#circle">The circle</a><a href="#questions">Questions</a></div>
+    <div class="links"><a href="#inside">What it does</a><a href="conditions.html">Conditions</a><a href="#prices">Prices</a><a href="#questions">Questions</a><a href="#story">Our story</a></div>
     <div class="lang-host" data-lang-host></div><div class="prefs-host"></div>
     <a class="btn" data-start href="#prices"><span class="long">Start 14&nbsp;days free</span><span class="short">Start free</span></a>
   </div>
@@ -1112,9 +1144,7 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
         <a class="btn" data-start href="#prices">Start 14&nbsp;days free</a>
         <a class="btn ghost" href="#how">See how it works</a>
       </div>
-      <p class="note trial-ease">No account. If notifications are on, the app reminds you the day before your trial ends.</p>
-      <p class="note price-line">14&nbsp;days free, then from about <span data-pd="27">27&nbsp;cents</span> a day. Renews automatically. Cancel any time.</p>
-      <p class="note private"><span class="dotc" aria-hidden="true"></span>Your entries stay on your phone. No adverts, nothing sold.</p>
+      <p class="note trial-ease">No account, no adverts, nothing sold. If notifications are on, the app reminds you the day before your trial ends.</p>
     </div>
     <div class="stage" role="img" aria-label="Three phones showing The Veda Circle: Insights, Today and the doctor-ready report">
       <div class="phone p3 dev and"><i class="hw h1" aria-hidden="true"></i><i class="hw h2" aria-hidden="true"></i><i class="hw h3" aria-hidden="true"></i><i class="hw h4" aria-hidden="true"></i><div class="scrn"><span class="cam" aria-hidden="true"></span><span class="sb"><b>9:41</b><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="4.5" y="6" width="3" height="6" rx=".6"/><rect x="9" y="3.5" width="3" height="8.5" rx=".6"/><rect x="13.5" y="1" width="3" height="11" rx=".6"/><path d="M27 11.5l-2.2-2.6a3.4 3.4 0 0 1 4.4 0zM22.7 6.6a6.6 6.6 0 0 1 8.6 0l-1.3 1.5a4.6 4.6 0 0 0-6 0zM20.6 4.2a9.8 9.8 0 0 1 12.8 0l-1.3 1.5a7.8 7.8 0 0 0-10.2 0z"/><rect x="36.5" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="38" y="3" width="10" height="6" rx="1.3"/><rect x="52.3" y="4.5" width="1.3" height="3" rx=".6" opacity=".45"/></svg></span><video src="clip-insights.mp4" poster="clip-insights.jpg" autoplay muted loop playsinline aria-hidden="true"></video><span class="hb" aria-hidden="true"></span></div></div>
@@ -1206,6 +1236,20 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
     </div>
   </div>
   <div class="strip" tabindex="0" aria-label="App screens, swipe or use the arrow keys"><figure class="sc"><div class="scr dev ios"><i class="hw h1" aria-hidden="true"></i><i class="hw h2" aria-hidden="true"></i><i class="hw h3" aria-hidden="true"></i><i class="hw h4" aria-hidden="true"></i><div class="scrn"><span class="cam" aria-hidden="true"></span><span class="sb"><b>9:41</b><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="4.5" y="6" width="3" height="6" rx=".6"/><rect x="9" y="3.5" width="3" height="8.5" rx=".6"/><rect x="13.5" y="1" width="3" height="11" rx=".6"/><path d="M27 11.5l-2.2-2.6a3.4 3.4 0 0 1 4.4 0zM22.7 6.6a6.6 6.6 0 0 1 8.6 0l-1.3 1.5a4.6 4.6 0 0 0-6 0zM20.6 4.2a9.8 9.8 0 0 1 12.8 0l-1.3 1.5a7.8 7.8 0 0 0-10.2 0z"/><rect x="36.5" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="38" y="3" width="10" height="6" rx="1.3"/><rect x="52.3" y="4.5" width="1.3" height="3" rx=".6" opacity=".45"/></svg></span><video data-src="clip-today.mp4" poster="clip-today.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="hb" aria-hidden="true"></span></div></div><figcaption><b>Today</b>Your cycle ring and your day, at a glance.</figcaption></figure><figure class="sc"><div class="scr dev and"><i class="hw h1" aria-hidden="true"></i><i class="hw h2" aria-hidden="true"></i><i class="hw h3" aria-hidden="true"></i><i class="hw h4" aria-hidden="true"></i><div class="scrn"><span class="cam" aria-hidden="true"></span><span class="sb"><b>9:41</b><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="4.5" y="6" width="3" height="6" rx=".6"/><rect x="9" y="3.5" width="3" height="8.5" rx=".6"/><rect x="13.5" y="1" width="3" height="11" rx=".6"/><path d="M27 11.5l-2.2-2.6a3.4 3.4 0 0 1 4.4 0zM22.7 6.6a6.6 6.6 0 0 1 8.6 0l-1.3 1.5a4.6 4.6 0 0 0-6 0zM20.6 4.2a9.8 9.8 0 0 1 12.8 0l-1.3 1.5a7.8 7.8 0 0 0-10.2 0z"/><rect x="36.5" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="38" y="3" width="10" height="6" rx="1.3"/><rect x="52.3" y="4.5" width="1.3" height="3" rx=".6" opacity=".45"/></svg></span><video data-src="clip-log-day.mp4" poster="clip-log-day.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="hb" aria-hidden="true"></span></div></div><figcaption><b>Log</b>About thirty seconds. Skip anything.</figcaption></figure><figure class="sc"><div class="scr dev ios"><i class="hw h1" aria-hidden="true"></i><i class="hw h2" aria-hidden="true"></i><i class="hw h3" aria-hidden="true"></i><i class="hw h4" aria-hidden="true"></i><div class="scrn"><span class="cam" aria-hidden="true"></span><span class="sb"><b>9:41</b><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="4.5" y="6" width="3" height="6" rx=".6"/><rect x="9" y="3.5" width="3" height="8.5" rx=".6"/><rect x="13.5" y="1" width="3" height="11" rx=".6"/><path d="M27 11.5l-2.2-2.6a3.4 3.4 0 0 1 4.4 0zM22.7 6.6a6.6 6.6 0 0 1 8.6 0l-1.3 1.5a4.6 4.6 0 0 0-6 0zM20.6 4.2a9.8 9.8 0 0 1 12.8 0l-1.3 1.5a7.8 7.8 0 0 0-10.2 0z"/><rect x="36.5" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="38" y="3" width="10" height="6" rx="1.3"/><rect x="52.3" y="4.5" width="1.3" height="3" rx=".6" opacity=".45"/></svg></span><video data-src="clip-insights.mp4" poster="clip-insights.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="hb" aria-hidden="true"></span></div></div><figcaption><b>Insights</b>Patterns from your own entries.</figcaption></figure><figure class="sc"><div class="scr dev and"><i class="hw h1" aria-hidden="true"></i><i class="hw h2" aria-hidden="true"></i><i class="hw h3" aria-hidden="true"></i><i class="hw h4" aria-hidden="true"></i><div class="scrn"><span class="cam" aria-hidden="true"></span><span class="sb"><b>9:41</b><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="4.5" y="6" width="3" height="6" rx=".6"/><rect x="9" y="3.5" width="3" height="8.5" rx=".6"/><rect x="13.5" y="1" width="3" height="11" rx=".6"/><path d="M27 11.5l-2.2-2.6a3.4 3.4 0 0 1 4.4 0zM22.7 6.6a6.6 6.6 0 0 1 8.6 0l-1.3 1.5a4.6 4.6 0 0 0-6 0zM20.6 4.2a9.8 9.8 0 0 1 12.8 0l-1.3 1.5a7.8 7.8 0 0 0-10.2 0z"/><rect x="36.5" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="38" y="3" width="10" height="6" rx="1.3"/><rect x="52.3" y="4.5" width="1.3" height="3" rx=".6" opacity=".45"/></svg></span><video data-src="clip-report.mp4" poster="clip-report.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="hb" aria-hidden="true"></span></div></div><figcaption><b>Doctor-ready report</b>One clear page for your appointment.</figcaption></figure><figure class="sc"><div class="scr dev ios"><i class="hw h1" aria-hidden="true"></i><i class="hw h2" aria-hidden="true"></i><i class="hw h3" aria-hidden="true"></i><i class="hw h4" aria-hidden="true"></i><div class="scrn"><span class="cam" aria-hidden="true"></span><span class="sb"><b>9:41</b><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="4.5" y="6" width="3" height="6" rx=".6"/><rect x="9" y="3.5" width="3" height="8.5" rx=".6"/><rect x="13.5" y="1" width="3" height="11" rx=".6"/><path d="M27 11.5l-2.2-2.6a3.4 3.4 0 0 1 4.4 0zM22.7 6.6a6.6 6.6 0 0 1 8.6 0l-1.3 1.5a4.6 4.6 0 0 0-6 0zM20.6 4.2a9.8 9.8 0 0 1 12.8 0l-1.3 1.5a7.8 7.8 0 0 0-10.2 0z"/><rect x="36.5" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="38" y="3" width="10" height="6" rx="1.3"/><rect x="52.3" y="4.5" width="1.3" height="3" rx=".6" opacity=".45"/></svg></span><video data-src="clip-period.mp4" poster="clip-period.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="hb" aria-hidden="true"></span></div></div><figcaption><b>Cycle</b>Period days and your calendar.</figcaption></figure><figure class="sc"><div class="scr dev and"><i class="hw h1" aria-hidden="true"></i><i class="hw h2" aria-hidden="true"></i><i class="hw h3" aria-hidden="true"></i><i class="hw h4" aria-hidden="true"></i><div class="scrn"><span class="cam" aria-hidden="true"></span><span class="sb"><b>9:41</b><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="4.5" y="6" width="3" height="6" rx=".6"/><rect x="9" y="3.5" width="3" height="8.5" rx=".6"/><rect x="13.5" y="1" width="3" height="11" rx=".6"/><path d="M27 11.5l-2.2-2.6a3.4 3.4 0 0 1 4.4 0zM22.7 6.6a6.6 6.6 0 0 1 8.6 0l-1.3 1.5a4.6 4.6 0 0 0-6 0zM20.6 4.2a9.8 9.8 0 0 1 12.8 0l-1.3 1.5a7.8 7.8 0 0 0-10.2 0z"/><rect x="36.5" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="38" y="3" width="10" height="6" rx="1.3"/><rect x="52.3" y="4.5" width="1.3" height="3" rx=".6" opacity=".45"/></svg></span><video data-src="clip-planner.mp4" poster="clip-planner.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="hb" aria-hidden="true"></span></div></div><figcaption><b>Planner</b>Plan around your energy, not against it.</figcaption></figure><figure class="sc"><div class="scr dev ios"><i class="hw h1" aria-hidden="true"></i><i class="hw h2" aria-hidden="true"></i><i class="hw h3" aria-hidden="true"></i><i class="hw h4" aria-hidden="true"></i><div class="scrn"><span class="cam" aria-hidden="true"></span><span class="sb"><b>9:41</b><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="4.5" y="6" width="3" height="6" rx=".6"/><rect x="9" y="3.5" width="3" height="8.5" rx=".6"/><rect x="13.5" y="1" width="3" height="11" rx=".6"/><path d="M27 11.5l-2.2-2.6a3.4 3.4 0 0 1 4.4 0zM22.7 6.6a6.6 6.6 0 0 1 8.6 0l-1.3 1.5a4.6 4.6 0 0 0-6 0zM20.6 4.2a9.8 9.8 0 0 1 12.8 0l-1.3 1.5a7.8 7.8 0 0 0-10.2 0z"/><rect x="36.5" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="38" y="3" width="10" height="6" rx="1.3"/><rect x="52.3" y="4.5" width="1.3" height="3" rx=".6" opacity=".45"/></svg></span><video data-src="clip-journal.mp4" poster="clip-journal.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="hb" aria-hidden="true"></span></div></div><figcaption><b>Journal</b>In your own words, when you want to.</figcaption></figure><figure class="sc"><div class="scr dev and"><i class="hw h1" aria-hidden="true"></i><i class="hw h2" aria-hidden="true"></i><i class="hw h3" aria-hidden="true"></i><i class="hw h4" aria-hidden="true"></i><div class="scrn"><span class="cam" aria-hidden="true"></span><span class="sb"><b>9:41</b><svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="4.5" y="6" width="3" height="6" rx=".6"/><rect x="9" y="3.5" width="3" height="8.5" rx=".6"/><rect x="13.5" y="1" width="3" height="11" rx=".6"/><path d="M27 11.5l-2.2-2.6a3.4 3.4 0 0 1 4.4 0zM22.7 6.6a6.6 6.6 0 0 1 8.6 0l-1.3 1.5a4.6 4.6 0 0 0-6 0zM20.6 4.2a9.8 9.8 0 0 1 12.8 0l-1.3 1.5a7.8 7.8 0 0 0-10.2 0z"/><rect x="36.5" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="38" y="3" width="10" height="6" rx="1.3"/><rect x="52.3" y="4.5" width="1.3" height="3" rx=".6" opacity=".45"/></svg></span><video data-src="clip-toolkit.mp4" poster="clip-toolkit.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="hb" aria-hidden="true"></span></div></div><figcaption><b>Toolkit</b>What helps you, ready for a hard day.</figcaption></figure></div>
+  <div class="wrap track">
+    <p class="eyebrow">What you can record</p>
+    <ul class="track-l">
+      <li>Bleeding and your cycle</li>
+      <li>Pain, and how much it affected your day</li>
+      <li>Mood and energy</li>
+      <li>Symptoms, or name your own</li>
+      <li>Medicines and treatments</li>
+      <li>Food, movement and habits</li>
+      <li>Hot flushes and night sweats</li>
+      <li>Notes and photos, in your own words</li>
+    </ul>
+    <p class="track-note">Track everything, or just one thing. Skip anything, any day.</p>
+  </div>
 </section>
 
 <section class="band alt" id="how" aria-labelledby="how-h">
@@ -1249,6 +1293,7 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
       </div>
     </div>
 
+    <details class="fold pt-fold"><summary><span class="fold-k">Inside Insights</span><span class="fold-t">See the graphs</span></summary>
     <div class="pattern" id="pattern" data-view="pictures">
       <div class="pt-head">
         <p class="eyebrow">Inside Insights</p>
@@ -1338,6 +1383,7 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
       <p class="note ex pt-note">Example entries, for illustration. In the app, every graph comes only from what you log. It is not a diagnosis. It gives you and your doctor something real to look at together.</p>
       <p class="pt-cta"><a class="btn ghost" data-start href="#prices">Try it with your own entries</a></p>
     </div>
+    </details>
   </div>
 </section>
 
@@ -1388,6 +1434,74 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
   </div>
 </section>
 
+<section class="band alt" id="questions" aria-labelledby="q-h">
+  <div class="wrap">
+    <div class="head"><h2 id="q-h">Questions.</h2></div>
+    <div class="faq">
+      <details><summary>Where is my data kept?</summary><p>Your entries are saved on your phone. We never receive them, so we can’t read, sell or share them. Only an anonymous check that your subscription is active goes online.</p></details>
+      <details><summary>How does the free trial work?</summary><p>Use everything free for 14&nbsp;days. If notifications are on, the app reminds you the day before the trial ends. On day 15 your plan’s first payment is taken, unless you cancel before then.</p></details>
+      <details><summary>How do I cancel?</summary><p>In your App Store or Google Play subscription settings, any time. You don’t need to contact us.</p></details>
+      <details><summary>Is it only for one condition?</summary><p>No. It covers 51&nbsp;conditions and life stages, and you can add your own. It works just as well with no diagnosis at all.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. There is no account to create. Your entries stay on your phone and are never sent to us.</p></details>
+      <details><summary>Where can I get it?</summary><p>It is on Google Play in the UK and Europe, and on the App Store in the UK, Europe and a few more countries. It is not yet available in the US, Australia or New Zealand.</p></details>
+      <details><summary>Which languages is the app in?</summary><p>English, Malti, Deutsch, Français, Español, Italiano, Русский and Eesti.</p></details>
+      <details><summary>Does it diagnose me?</summary><p>No. The Veda Circle is not a diagnostic tool. It helps you keep a clear record and talk to your doctor.</p></details>
+    </div>
+    <p class="faq-all"><a class="btn ghost" href="faq.html">All questions and answers</a></p>
+  </div>
+</section>
+
+<section class="band" id="circle" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">The circle</p><h2 id="rev-h">Taking our power back, <em>together.</em></h2><p class="lede">The Veda Circle is shaped by the women who use it. Early testers tried every screen and told us what felt right, and what you tell us shapes what comes next.</p></div>
+    <div class="quotes two">
+      <figure class="q"><p>“It gives me a clearer picture of my health and daily patterns.”</p><span>Isabelle G, early tester</span></figure>
+      <figure class="q"><p>“I feel safe knowing that my data stays private and this is the main differentiator for me.”</p><span>Early tester</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="learn" aria-labelledby="learn-h">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The Library</p><h2 id="learn-h">Read slowly, <em>in plain words.</em></h2>
+      <p class="lede">Short, gentle guides to the conditions women live with, and free tools for your next appointment.</p>
+    </div>
+    <div class="grid">
+      <a class="read" href="pmdd.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><circle class="ln" cx="60" cy="45" r="30"/><path class="ac" d="M60 15 A30 30 0 0 1 86 60"/><circle class="dt" cx="60" cy="45" r="2.6"/></svg></span><span class="k">Condition guide</span><h3>PMDD</h3><p>What it is, what to track, and what to ask your doctor.</p><span class="more-l">Read more</span></a>
+      <a class="read" href="endometriosis.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><circle class="ln" cx="60" cy="45" r="30"/><circle class="dt" cx="44" cy="34" r="2.2"/><circle class="dt" cx="71" cy="30" r="1.8"/><circle class="dt" cx="78" cy="52" r="2.4"/><circle class="dt" cx="52" cy="60" r="1.6"/><circle class="dt" cx="63" cy="48" r="2"/></svg></span><span class="k">Condition guide</span><h3>Endometriosis</h3><p>The signs, the wait for a diagnosis, and keeping a record.</p><span class="more-l">Read more</span></a>
+      <a class="read" href="perimenopause.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><circle class="ln" cx="22" cy="45" r="9"/><circle class="ln o8" cx="41" cy="45" r="9"/><circle class="ln o6" cx="60" cy="45" r="9"/><circle class="ln o4" cx="79" cy="45" r="9"/><circle class="ln o2" cx="98" cy="45" r="9"/><circle class="dt" cx="22" cy="45" r="2.4"/></svg></span><span class="k">Life stage</span><h3>Perimenopause</h3><p>The changes, and how to explain them in a ten-minute appointment.</p><span class="more-l">Read more</span></a>
+    </div>
+    <p class="lib-all"><a class="btn ghost" href="conditions.html">All 51 conditions and life stages</a></p>
+    <div class="free" id="free">
+      <p class="eyebrow">Free for you</p>
+      <h3 class="free-h">Free to print. <em>No sign-up needed.</em></h3>
+      <div class="grid">
+        <a class="read" href="free-period-symptom-tracker.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><circle class="ln" cx="27" cy="22" r="3.2"/><circle class="ln" cx="38" cy="22" r="3.2"/><circle class="ln" cx="49" cy="22" r="3.2"/><circle class="ln" cx="60" cy="22" r="3.2"/><circle class="ln" cx="71" cy="22" r="3.2"/><circle class="ln" cx="82" cy="22" r="3.2"/><circle class="ln" cx="93" cy="22" r="3.2"/><circle class="ln" cx="27" cy="37" r="3.2"/><circle class="ln" cx="38" cy="37" r="3.2"/><circle class="dt" cx="49" cy="37" r="3.2"/><circle class="dt" cx="60" cy="37" r="3.2"/><circle class="ln" cx="71" cy="37" r="3.2"/><circle class="ln" cx="82" cy="37" r="3.2"/><circle class="ln" cx="93" cy="37" r="3.2"/><circle class="ln" cx="27" cy="52" r="3.2"/><circle class="ln" cx="38" cy="52" r="3.2"/><circle class="ln" cx="49" cy="52" r="3.2"/><circle class="ln" cx="60" cy="52" r="3.2"/><circle class="ln" cx="71" cy="52" r="3.2"/><circle class="dt" cx="82" cy="52" r="3.2"/><circle class="ln" cx="93" cy="52" r="3.2"/><circle class="ln" cx="27" cy="67" r="3.2"/><circle class="dt" cx="38" cy="67" r="3.2"/><circle class="ln" cx="49" cy="67" r="3.2"/><circle class="ln" cx="60" cy="67" r="3.2"/><circle class="ln" cx="71" cy="67" r="3.2"/><circle class="ln" cx="82" cy="67" r="3.2"/><circle class="ln" cx="93" cy="67" r="3.2"/></svg></span><span class="k">Free printable</span><h3>Period and symptom tracker</h3><p>Three cycles on paper. A4, A5 and large print.</p><span class="more-l">Get it free</span></a>
+        <a class="read" href="appointment-checklist.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><rect class="ln" x="40" y="16" width="40" height="58" rx="5"/><path class="ac" d="M47 32l3 3 6-6M47 46l3 3 6-6"/><path class="ln" d="M60 32h13M60 46h13M47 60h26"/></svg></span><span class="k">Free tool</span><h3>Appointment checklist</h3><p>What to bring and what to ask. Print it or fill it in on screen.</p><span class="more-l">Get it free</span></a>
+        <a class="read" href="gentle-december.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><path class="ln" d="M60 78V22"/><path class="ln" d="M60 34c-8-2-14-8-16-15M60 34c8-2 14-8 16-15M60 50c-10-2-17-9-19-17M60 50c10-2 17-9 19-17M60 66c-11-2-19-9-21-18M60 66c11-2 19-9 21-18"/><circle class="dt" cx="60" cy="18" r="3"/></svg></span><span class="k">Free printable</span><h3>Gentle December planner</h3><p>Plan Christmas around your cycle and your energy. Large print too.</p><span class="more-l">Get it free</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band story" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <details class="fold story-fold"><summary><span class="fold-k">Our story</span><span class="fold-t" id="story-h">Made by hand, in Malta, from lived experience.</span><span class="fold-s">What we believe, who made it, accessibility and what comes next.</span></summary>
+<section class="band believe-band" aria-label="What we believe">
+  <div class="wrap">
+    <div class="believe" style="margin-top:0">
+      <p class="eyebrow">What we believe</p>
+      <ul class="believe-l">
+        <li>You know your body better than anyone.</li>
+        <li>Your intuition deserves to be listened to.</li>
+        <li>A clear record turns a feeling into something a doctor can hear.</li>
+        <li>Nothing here tells you how to feel, or sells your attention.</li>
+        <li>We are building this together, woman to woman.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <section class="band founder" id="craft" aria-labelledby="craft-h">
   <div class="wrap">
     <img src="sarah-portrait-2.webp" alt="Sarah Hughes, founder of The Veda Circle" width="1000" height="1500" loading="lazy">
@@ -1420,8 +1534,6 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
     <div class="join"><p>Shaped by conversations with women.</p><div class="join-b"><a class="btn ghost" href="#circle">Meet the circle</a><button type="button" class="btn ghost" id="join-nl">Join the circle</button></div></div>
   </div>
 </section>
-
-
 <section class="band every" id="every" aria-labelledby="every-h">
   <div class="wrap">
     <div class="aa-card">
@@ -1443,7 +1555,6 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
     </div>
   </div>
 </section>
-
 <section class="band home" aria-labelledby="home-h">
   <div class="wrap home-grid">
     <svg class="sketch" viewBox="0 0 600 400" role="img" aria-labelledby="sk-t"><title id="sk-t">A hand-drawn sketch of Malta, Comino and Gozo</title>
@@ -1476,50 +1587,6 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
     </div>
   </div>
 </section>
-<section class="band alt" id="learn" aria-labelledby="learn-h">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">The Library</p><h2 id="learn-h">Read slowly, <em>in plain words.</em></h2>
-      <p class="lede">Short, gentle guides to the conditions women live with, and free tools for your next appointment.</p>
-    </div>
-    <div class="grid">
-      <a class="read" href="pmdd.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><circle class="ln" cx="60" cy="45" r="30"/><path class="ac" d="M60 15 A30 30 0 0 1 86 60"/><circle class="dt" cx="60" cy="45" r="2.6"/></svg></span><span class="k">Condition guide</span><h3>PMDD</h3><p>What it is, what to track, and what to ask your doctor.</p><span class="more-l">Read more</span></a>
-      <a class="read" href="endometriosis.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><circle class="ln" cx="60" cy="45" r="30"/><circle class="dt" cx="44" cy="34" r="2.2"/><circle class="dt" cx="71" cy="30" r="1.8"/><circle class="dt" cx="78" cy="52" r="2.4"/><circle class="dt" cx="52" cy="60" r="1.6"/><circle class="dt" cx="63" cy="48" r="2"/></svg></span><span class="k">Condition guide</span><h3>Endometriosis</h3><p>The signs, the wait for a diagnosis, and keeping a record.</p><span class="more-l">Read more</span></a>
-      <a class="read" href="perimenopause.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><circle class="ln" cx="22" cy="45" r="9"/><circle class="ln o8" cx="41" cy="45" r="9"/><circle class="ln o6" cx="60" cy="45" r="9"/><circle class="ln o4" cx="79" cy="45" r="9"/><circle class="ln o2" cx="98" cy="45" r="9"/><circle class="dt" cx="22" cy="45" r="2.4"/></svg></span><span class="k">Life stage</span><h3>Perimenopause</h3><p>The changes, and how to explain them in a ten-minute appointment.</p><span class="more-l">Read more</span></a>
-    </div>
-    <p class="lib-all"><a class="btn ghost" href="conditions.html">All 51 conditions and life stages</a></p>
-    <div class="free" id="free">
-      <p class="eyebrow">Free for you</p>
-      <h3 class="free-h">Free to print. <em>No sign-up needed.</em></h3>
-      <div class="grid">
-        <a class="read" href="free-period-symptom-tracker.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><circle class="ln" cx="27" cy="22" r="3.2"/><circle class="ln" cx="38" cy="22" r="3.2"/><circle class="ln" cx="49" cy="22" r="3.2"/><circle class="ln" cx="60" cy="22" r="3.2"/><circle class="ln" cx="71" cy="22" r="3.2"/><circle class="ln" cx="82" cy="22" r="3.2"/><circle class="ln" cx="93" cy="22" r="3.2"/><circle class="ln" cx="27" cy="37" r="3.2"/><circle class="ln" cx="38" cy="37" r="3.2"/><circle class="dt" cx="49" cy="37" r="3.2"/><circle class="dt" cx="60" cy="37" r="3.2"/><circle class="ln" cx="71" cy="37" r="3.2"/><circle class="ln" cx="82" cy="37" r="3.2"/><circle class="ln" cx="93" cy="37" r="3.2"/><circle class="ln" cx="27" cy="52" r="3.2"/><circle class="ln" cx="38" cy="52" r="3.2"/><circle class="ln" cx="49" cy="52" r="3.2"/><circle class="ln" cx="60" cy="52" r="3.2"/><circle class="ln" cx="71" cy="52" r="3.2"/><circle class="dt" cx="82" cy="52" r="3.2"/><circle class="ln" cx="93" cy="52" r="3.2"/><circle class="ln" cx="27" cy="67" r="3.2"/><circle class="dt" cx="38" cy="67" r="3.2"/><circle class="ln" cx="49" cy="67" r="3.2"/><circle class="ln" cx="60" cy="67" r="3.2"/><circle class="ln" cx="71" cy="67" r="3.2"/><circle class="ln" cx="82" cy="67" r="3.2"/><circle class="ln" cx="93" cy="67" r="3.2"/></svg></span><span class="k">Free printable</span><h3>Period and symptom tracker</h3><p>Three cycles on paper. A4, A5 and large print.</p><span class="more-l">Get it free</span></a>
-        <a class="read" href="appointment-checklist.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><rect class="ln" x="40" y="16" width="40" height="58" rx="5"/><path class="ac" d="M47 32l3 3 6-6M47 46l3 3 6-6"/><path class="ln" d="M60 32h13M60 46h13M47 60h26"/></svg></span><span class="k">Free tool</span><h3>Appointment checklist</h3><p>What to bring and what to ask. Print it or fill it in on screen.</p><span class="more-l">Get it free</span></a>
-        <a class="read" href="gentle-december.html"><span class="cv" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><path class="ln" d="M60 78V22"/><path class="ln" d="M60 34c-8-2-14-8-16-15M60 34c8-2 14-8 16-15M60 50c-10-2-17-9-19-17M60 50c10-2 17-9 19-17M60 66c-11-2-19-9-21-18M60 66c11-2 19-9 21-18"/><circle class="dt" cx="60" cy="18" r="3"/></svg></span><span class="k">Free printable</span><h3>Gentle December planner</h3><p>Plan Christmas around your cycle and your energy. Large print too.</p><span class="more-l">Get it free</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="circle" aria-labelledby="rev-h">
-  <div class="wrap">
-    <div class="head"><p class="eyebrow">The circle</p><h2 id="rev-h">Taking our power back, <em>together.</em></h2><p class="lede">The Veda Circle is shaped by the women who use it. Early testers tried every screen and told us what felt right, and what you tell us shapes what comes next.</p></div>
-    <div class="believe">
-      <p class="eyebrow">What we believe</p>
-      <ul class="believe-l">
-        <li>You know your body better than anyone.</li>
-        <li>Your intuition deserves to be listened to.</li>
-        <li>A clear record turns a feeling into something a doctor can hear.</li>
-        <li>Nothing here tells you how to feel, or sells your attention.</li>
-        <li>We are building this together, woman to woman.</li>
-      </ul>
-    </div>
-    <div class="quotes two">
-      <figure class="q"><p>“It gives me a clearer picture of my health and daily patterns.”</p><span>Isabelle G, early tester</span></figure>
-      <figure class="q"><p>“I feel safe knowing that my data stays private and this is the main differentiator for me.”</p><span>Early tester</span></figure>
-    </div>
-  </div>
-</section>
-
 <section class="band next" id="next" aria-labelledby="next-h">
   <div class="wrap">
     <p class="eyebrow">Always growing</p>
@@ -1528,20 +1595,16 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
     <p class="note next-n">Have an idea? <a href="#contact">Tell us</a>.</p>
   </div>
 </section>
-
-<section class="band alt" id="questions" aria-labelledby="q-h">
-  <div class="wrap">
-    <div class="head"><h2 id="q-h">Questions.</h2></div>
-    <div class="faq">
-      <details><summary>Where is my data kept?</summary><p>Your entries are saved on your phone. We never receive them, so we can’t read, sell or share them. Only an anonymous check that your subscription is active goes online.</p></details>
-      <details><summary>How does the free trial work?</summary><p>Use everything free for 14&nbsp;days. If notifications are on, the app reminds you the day before the trial ends. On day 15 your plan’s first payment is taken, unless you cancel before then.</p></details>
-      <details><summary>How do I cancel?</summary><p>In your App Store or Google Play subscription settings, any time. You don’t need to contact us.</p></details>
-      <details><summary>Is it only for one condition?</summary><p>No. It covers 51&nbsp;conditions and life stages, and you can add your own. It works just as well with no diagnosis at all.</p></details>
-      <details><summary>Does it diagnose me?</summary><p>No. The Veda Circle is not a diagnostic tool. It helps you keep a clear record and talk to your doctor.</p></details>
-    </div>
-    <p class="faq-all"><a class="btn ghost" href="faq.html">All questions and answers</a></p>
+    </details>
   </div>
 </section>
+
+
+
+
+
+
+
 
 <section class="band contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
@@ -1720,7 +1783,7 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
 <script src="i18n.js"></script>
 <script src="currency.js"></script>
 <script>/* if the menu ever runs out of room (larger text, other fonts), hide the menu words rather than squash them */
-{const n=document.querySelector('nav[aria-label="Main"]'),w=n.querySelector('.wrap');const fit=()=>{n.classList.remove('tight','tight2');if(w.scrollWidth>w.clientWidth+1)n.classList.add('tight');if(w.scrollWidth>w.clientWidth+1)n.classList.add('tight2')};
+{const n=document.querySelector('nav[aria-label="Main"]'),w=n.querySelector('.wrap');const fit=()=>{n.classList.remove('tight','tight2','tight3');if(w.scrollWidth>w.clientWidth+1)n.classList.add('tight');if(w.scrollWidth>w.clientWidth+1)n.classList.add('tight2');const lg=n.querySelector('.logo');if(lg&&lg.scrollWidth>lg.clientWidth+1)n.classList.add('tight3')};
  const later=()=>requestAnimationFrame(()=>requestAnimationFrame(fit));new ResizeObserver(fit).observe(w);addEventListener('load',fit);if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',later)}new MutationObserver(later).observe(document.documentElement,{attributes:true})}
 </script>
 <script>{const ua=navigator.userAgent,and=/Android/i.test(ua),ios=!and&&(/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
@@ -1744,6 +1807,7 @@ nav .logo{margin-right:auto!important}nav .links,nav .prefs-host,nav .prefs-host
  new MutationObserver(sync).observe(document.documentElement,{attributes:true});document.addEventListener('click',()=>setTimeout(sync,0));sync()}}</script>
 <script>/* In-page links (See the report, See the graphs, menu): scroll with a script so they work inside previews and embedded viewers too */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-start')||e.defaultPrevented)return;const id=a.getAttribute('href').slice(1);if(!id)return;const t=document.getElementById(id);if(!t)return;e.preventDefault();
+{let d=t.closest('details.fold');if(!d&&t.id==='story')d=t.querySelector('details.fold');if(d&&!d.open)d.open=true}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='reduce';const nav=document.querySelector('nav');const off=(nav?nav.getBoundingClientRect().height:0)+12;
 window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:still?'auto':'smooth'});try{history.replaceState(null,'','#'+id)}catch(_){}
 const h=t.matches('h1,h2,h3')?t:t.querySelector('h1,h2,h3');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}});
@@ -1776,5 +1840,7 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener(
  let rt;const re=()=>{clearTimeout(rt);rt=setTimeout(lay,120)};addEventListener('resize',re);new ResizeObserver(re).observe(m);{const nv=document.querySelector('nav');if(nv)new ResizeObserver(re).observe(nv)}
  new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
  addEventListener('load',lay);lay()}</script>
+<script>/* opening the page at #story, #craft or #pattern from another page opens its fold */
+{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t){let d=t.closest('details.fold');if(!d&&t.id==='story')d=t.querySelector('details.fold');if(d)d.open=true}}</script>
 </body>
 </html>
